@@ -225,7 +225,7 @@ $('ricerca').addEventListener('click', ev => {
   riga.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll: true});
 });
 const POSTA = 'contact@misteredizioni.it', PAGINA = 'https://www.misteredizioni.it/dy/';
-const CANALE = ''; // link del canale WhatsApp: finche' e' vuoto il pulsante resta nascosto
+const CANALE = 'https://whatsapp.com/channel/0029Vb9zGKb1NCrN7Ls0bK47'; // link del canale WhatsApp
 const email = (a, oggetto, testo) => `mailto:${a}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
 $('iscrivi').href = email(POSTA, 'Iscrivimi a Dy', 'Desidero ricevere un avviso via email a ogni nuova edizione di Dy | Dystopian Labour Bulletin.');
 if (CANALE) { $('b-whatsapp').hidden = false; $('canale').href = CANALE; }
