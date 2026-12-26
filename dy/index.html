@@ -32,7 +32,8 @@ a{color:inherit}
 header{background:linear-gradient(90deg,rgba(3,11,24,.64),rgba(3,11,24,.5) 60%,rgba(3,11,24,.28)),url(dy-sfondo.webp) center/cover var(--navy);color:#fff}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,32vw,360px);align-items:center;gap:32px;padding-block:clamp(28px,4vw,48px)}
 header img{width:100%;height:auto;display:block}
-h1{font:600 clamp(30px,4.2vw,50px)/1.1 var(--cond);margin:0}
+h1{font:600 clamp(22px,3.8vw,45px)/1.1 var(--cond);margin:0;white-space:nowrap}
+h1 b{font-size:1.32em;font-weight:600}
 .sotto{font-style:italic;font-size:clamp(20px,2vw,25px);line-height:1.25;margin:.5em 0 0}
 .cosa{font-size:17px;max-width:50ch;margin:.9em 0 0;text-wrap:balance}
 .azioni{background:#eaf0f5;border-bottom:1px solid var(--line);padding:20px 0}
@@ -93,6 +94,7 @@ h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-decoration-t
 footer{background:var(--navy);color:#fff;margin-top:36px;padding:30px 0;font-size:17px;line-height:1.5}
 footer p{margin:0 0 4px}footer .piccolo{font:400 14px/1.6 var(--cond);color:#d3dbe6;margin-top:14px}
 @media(max-width:720px){
+ h1{font-size:clamp(19px,6.7vw,45px)}
  header{background-image:linear-gradient(rgba(3,11,24,.38),rgba(3,11,24,.62) 55%),url(dy-sfondo.webp)}
  header .in{grid-template-columns:minmax(0,1fr);gap:20px}
  header img{width:min(62vw,250px);order:-1}
@@ -106,8 +108,8 @@ footer p{margin:0 0 4px}footer .piccolo{font:400 14px/1.6 var(--cond);color:#d3d
 </head>
 <body>
 <header><div class="in">
-  <div><h1>Dy | Dystopian Labour Bulletin</h1><p class="sotto">Bollettino sul Lavoro Distopico</p>
-  <p class="cosa">Notizie dal mondo su Intelligenza Artificiale, Lavoro e Diritti.</p></div>
+  <div><h1><b>Dy</b> | Dystopian Labour Bulletin</h1><p class="sotto">Bollettino sul Lavoro Distopico</p>
+  <p class="cosa">Notizie dal mondo su<br>Intelligenza Artificiale, Lavoro e Diritti.</p></div>
   <img src="dy-logo.webp" width="720" height="720" alt="Logo tondo di Dy: la y è una chiave inglese">
 </div></header>
 <section class="azioni" id="aggiornati" aria-labelledby="t-aggiornati"><div class="in">
