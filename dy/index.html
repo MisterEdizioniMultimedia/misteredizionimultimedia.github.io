@@ -24,6 +24,7 @@
 @font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(oswald-600.woff2) format("woff2")}
 :root{color-scheme:light;--navy:#06182f;--red:#d00000;--ink:#1c2430;--grey:#545c68;--line:#d5d9df;--cond:Oswald,"Arial Narrow",Arial,sans-serif;--serif:"EB Garamond",Garamond,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 var(--serif);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid #1d70b7;outline-offset:3px}
@@ -34,6 +35,24 @@ header img{width:100%;height:auto;display:block}
 h1{font:600 clamp(36px,5vw,60px)/1.08 var(--cond);margin:0}
 .sotto{font-style:italic;font-size:clamp(23px,2.4vw,30px);line-height:1.25;margin:.5em 0 0}
 .cosa{max-width:46ch;margin:.9em 0 0;text-wrap:balance}
+.azioni{background:#eaf0f5;border-bottom:1px solid var(--line);padding:20px 0}
+.azioni h2{font:600 24px/1.25 var(--cond);margin:0 0 12px}
+.riga{display:flex;flex-wrap:wrap;gap:10px}
+.riga button,.riga a,.invia{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;font:400 18px/1.2 var(--cond);text-decoration:none;background:#fff;color:var(--ink);border:1px solid var(--navy);cursor:pointer}
+.riga button:hover,.riga a:hover{background:#fff;text-decoration:underline;text-underline-offset:4px}
+.riga .forte,.riga .forte:hover,.invia,.invia:hover{background:var(--red);border-color:var(--red);color:#fff}
+.riga button[aria-expanded=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pannello{background:#fff;border:1px solid var(--navy);padding:18px;margin-top:14px}
+.pannello p{margin:0 0 12px;max-width:64ch}.pannello p:last-child{margin:0}
+.indirizzo{font:400 18px/1.4 var(--cond);overflow-wrap:anywhere}
+.dati{margin-top:12px;font-size:18px}.dati summary{cursor:pointer;min-height:32px}.dati p{margin:6px 0 0;max-width:76ch}
+.contatto{border-top:6px solid var(--navy);padding:clamp(36px,5vw,60px) 0 0}
+.contatto h2{font:600 clamp(30px,3.4vw,42px)/1.15 var(--cond);margin:0 0 10px}
+.contatto form{display:grid;gap:8px;max-width:640px}
+.contatto label{font:600 17px/1.4 var(--cond);margin-top:8px}
+.contatto input,.contatto textarea{font:19px/1.4 var(--serif);color:var(--ink);background:#fff;border:1px solid #6c7480;border-radius:0;padding:11px 12px;width:100%}
+.contatto textarea{min-height:140px;resize:vertical}
+.invia{justify-self:start;margin-top:8px}
 .filtri{border-bottom:1px solid var(--line);padding:24px 0 14px}
 fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start}
 legend{float:left;padding:0;font:600 17px/44px var(--cond)}
@@ -85,12 +104,38 @@ footer p{margin:0 0 4px}footer .piccolo{font:400 16px/1.6 var(--cond);color:#d3d
   <p class="cosa">Notizie dal mondo su Intelligenza Artificiale, Lavoro e Diritti.</p></div>
   <img src="dy-logo.webp" width="640" height="640" alt="Logo tondo di Dy: la y è una chiave inglese">
 </div></header>
+<section class="azioni" id="aggiornati" aria-labelledby="t-aggiornati"><div class="in">
+  <h2 id="t-aggiornati">Resta aggiornato | Stay in touch</h2>
+  <div class="riga">
+    <a id="iscrivi" href="mailto:contact@misteredizioni.it">Ricevi Dy via email</a>
+    <button type="button" id="b-whatsapp" aria-expanded="false" aria-controls="p-whatsapp" hidden>Segui su WhatsApp</button>
+    <button type="button" class="forte" id="b-condividi" aria-expanded="false" aria-controls="p-condividi">Condividi questa pagina</button>
+    <button type="button" id="b-preferiti" aria-expanded="false" aria-controls="p-preferiti">Salva nei preferiti</button>
+  </div>
+  <div class="pannello" id="p-whatsapp" hidden><p>Il canale WhatsApp di Dy avvisa a ogni nuova edizione.</p><div class="riga"><a id="canale" target="_blank" rel="noopener">Apri il canale</a></div></div>
+  <div class="pannello" id="p-condividi" hidden>
+    <p class="indirizzo" id="link"></p>
+    <div class="riga"><button type="button" id="copia">Copia il link</button><a id="s-wa" target="_blank" rel="noopener">WhatsApp</a><a id="s-li" target="_blank" rel="noopener">LinkedIn</a><a id="s-fb" target="_blank" rel="noopener">Facebook</a><a id="s-mail">Email</a></div>
+  </div>
+  <div class="pannello" id="p-preferiti" hidden><p id="tasti"></p></div>
+  <details class="dati"><summary>Email: come uso il tuo indirizzo</summary>
+    <p>Il pulsante apre un'email già pronta: inviandola chiedi di ricevere un avviso a ogni nuova edizione di Dy. Titolare del trattamento è Martin Enrico Iglesias, contact@misteredizioni.it. L'indirizzo serve solo a questo, sulla base del tuo consenso, e resta in elenco finché non chiedi di toglierlo: basta rispondere «cancella». Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati, e rivolgerti al Garante per la protezione dei dati personali.</p></details>
+</div></section>
 <section class="filtri" id="ricerca" aria-label="Ricerca nell'archivio"><div class="in">
   <fieldset><legend>Nazione</legend><div class="scelte" id="nazioni"></div></fieldset>
   <fieldset><legend>Tema</legend><div class="scelte" id="temi"></div></fieldset>
   <div class="esito"><p id="conto" role="status">Carico le notizie…</p><button id="azzera" type="button" hidden>Mostra tutte</button></div>
 </div></section>
 <main class="in" id="elenco"></main>
+<section class="in" id="scrivi"><div class="contatto">
+  <h2>Contattami</h2>
+  <form id="modulo">
+    <label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name">
+    <label for="messaggio">Messaggio</label><textarea id="messaggio" name="messaggio" required></textarea>
+    <button class="invia">Prepara l'email</button>
+    <p class="testo" id="esito" role="status">Il messaggio si apre nel tuo programma di posta, pronto da inviare. Oppure scrivi a <a href="mailto:contact@misteredizioni.it">contact@misteredizioni.it</a>.</p>
+  </form>
+</div></section>
 <footer><div class="in"><p>Martin E. Iglesias, <a href="/">MisterEdizioni</a></p><p>Testi preparati con il supporto dell'IA, fonti verificate.</p>
 <p class="piccolo">Questa pagina non usa cookie né strumenti di tracciamento.</p></div></footer>
 <script>
@@ -146,6 +191,7 @@ function disegna() {
   const n = quante(scelta), filtri = [scelta.numero !== null && `numero ${scelta.numero}`, scelta.nazione, scelta.tema && hashtag(scelta.tema)].filter(Boolean);
   $('conto').textContent = filtri.length ? `${conta(n)}: ${filtri.join(' + ')}` : `${conta(n)} in ${archivio.length === 1 ? '1 edizione' : archivio.length + ' edizioni'}`;
   $('azzera').hidden = !filtri.length;
+  if (!$('p-condividi').hidden) aggiornaLink();
   $('elenco').innerHTML = archivio.map(e => {
     const v = e.notizie.filter(x => passa(e, x, scelta));
     return v.length ? `<section class="edizione"><h2><a href="#n-${e.numero}">n. ${e.numero}</a><time datetime="${esc(e.data)}">${esc(dataLunga(e.data))}</time></h2>${v.map(scheda).join('')}</section>` : '';
@@ -160,6 +206,42 @@ $('ricerca').addEventListener('click', ev => {
   vai({...scelta, [tipo]: scelta[tipo] === v ? null : v, numero: null});
   riga.scrollLeft = x;
   riga.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll: true});
+});
+const POSTA = 'contact@misteredizioni.it', PAGINA = 'https://www.misteredizioni.it/dy/';
+const CANALE = ''; // link del canale WhatsApp: finche' e' vuoto il pulsante resta nascosto
+const email = (a, oggetto, testo) => `mailto:${a}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
+$('iscrivi').href = email(POSTA, 'Iscrivimi a Dy', 'Desidero ricevere un avviso via email a ogni nuova edizione di Dy | Dystopian Labour Bulletin.');
+if (CANALE) { $('b-whatsapp').hidden = false; $('canale').href = CANALE; }
+
+const pannelli = ['whatsapp', 'condividi', 'preferiti'];
+for (const p of pannelli) $('b-' + p).addEventListener('click', () => {
+  const apri = $('p-' + p).hidden;
+  for (const q of pannelli) { const si = q === p && apri; $('p-' + q).hidden = !si; $('b-' + q).setAttribute('aria-expanded', si); }
+  if (p === 'condividi' && apri) aggiornaLink();
+});
+// Si condivide la vista aperta: tutta la pagina, un numero o una ricerca
+function aggiornaLink() {
+  const h = indirizzo(scelta), url = PAGINA + (h === '#' ? '' : h), u = encodeURIComponent(url), titolo = 'Dy | Dystopian Labour Bulletin';
+  $('link').textContent = url;
+  $('copia').textContent = 'Copia il link';
+  $('s-wa').href = `https://wa.me/?text=${encodeURIComponent(titolo + '\n' + url)}`;
+  $('s-li').href = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
+  $('s-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+  $('s-mail').href = email('', titolo, url);
+}
+$('copia').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('link').textContent); $('copia').textContent = 'Link copiato'; }
+  catch { getSelection().selectAllChildren($('link')); $('copia').textContent = 'Selezionato: ora copialo'; }
+});
+const ua = navigator.userAgent;
+$('tasti').textContent = /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'Tocca il pulsante Condividi del browser, poi scegli i preferiti o «Aggiungi alla schermata Home».'
+  : /Android/.test(ua) ? 'Apri il menu del browser, i tre puntini in alto, e tocca la stella.'
+  : /Mac/.test(ua) ? 'Premi ⌘ + D per salvare questa pagina nei preferiti.' : 'Premi Ctrl + D per salvare questa pagina nei preferiti.';
+$('modulo').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const nome = $('nome').value.trim(), m = $('messaggio').value.trim();
+  if (!m) return $('messaggio').focus();
+  location.href = email(POSTA, 'Messaggio dalla pagina di Dy' + (nome ? `, da ${nome}` : ''), m + (nome ? `\n\n${nome}` : ''));
 });
 addEventListener('hashchange', () => { scelta = leggiIndirizzo(); disegna(); $('ricerca').scrollIntoView(); });
 fetch('archivio.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(dati => {
