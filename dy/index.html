@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dy | Dystopian Labour Bulletin</title>
+<meta name="description" content="Bollettino sul Lavoro Distopico. Notizie dal mondo su Intelligenza Artificiale, Lavoro e Diritti.">
+<link rel="canonical" href="https://www.misteredizioni.it/dy/">
+<meta property="og:title" content="Dy | Dystopian Labour Bulletin">
+<meta property="og:description" content="Bollettino sul Lavoro Distopico. Notizie dal mondo su Intelligenza Artificiale, Lavoro e Diritti.">
+<meta property="og:url" content="https://www.misteredizioni.it/dy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://www.misteredizioni.it/dy/dy-anteprima.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta name="theme-color" content="#06182f">
+<link rel="icon" type="image/png" href="dy-icona.png">
+<style>
+@font-face{font-family:"EB Garamond";font-weight:400;font-display:swap;src:url(eb-garamond-400.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(eb-garamond-400i.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500;font-display:swap;src:url(eb-garamond-500.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:400;font-display:swap;src:url(oswald-400.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(oswald-600.woff2) format("woff2")}
+:root{color-scheme:light;--navy:#06182f;--red:#d00000;--ink:#1c2430;--grey:#545c68;--line:#d5d9df;--cond:Oswald,"Arial Narrow",Arial,sans-serif;--serif:"EB Garamond",Garamond,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 var(--serif);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid #1d70b7;outline-offset:3px}
+.in{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{background:linear-gradient(90deg,rgba(3,11,24,.64),rgba(3,11,24,.5) 60%,rgba(3,11,24,.28)),url(dy-sfondo.webp) center/cover var(--navy);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,32vw,360px);align-items:center;gap:32px;padding-block:clamp(28px,4vw,48px)}
+header img{width:100%;height:auto;display:block}
+h1{font:600 clamp(36px,5vw,60px)/1.08 var(--cond);margin:0}
+.sotto{font-style:italic;font-size:clamp(23px,2.4vw,30px);line-height:1.25;margin:.5em 0 0}
+.cosa{max-width:46ch;margin:.9em 0 0;text-wrap:balance}
+.filtri{border-bottom:1px solid var(--line);padding:24px 0 14px}
+fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start}
+legend{float:left;padding:0;font:600 17px/44px var(--cond)}
+.scelte{display:flex;flex-wrap:wrap;gap:8px}
+button{font:400 16px/1.2 var(--cond);color:var(--ink);background:#fff;border:1px solid #8b94a1;min-height:44px;padding:0 14px;cursor:pointer;flex:none;border-radius:0}
+button:hover{border-color:var(--navy);background:#eef1f5}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+button[aria-disabled=true]{color:#6c7480;border-color:var(--line);border-style:dashed}
+.n{margin-left:.45em;opacity:.75}
+.esito{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-height:44px;font:400 17px/1.4 var(--cond)}
+.esito p{margin:0}
+#azzera{border:0;padding:0 4px;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.edizione{padding:clamp(36px,5vw,60px) 0 12px;scroll-margin-top:0}
+.edizione+.edizione{border-top:6px solid var(--navy)}
+.edizione h2{margin:0 0 8px;font:600 clamp(30px,3.4vw,42px)/1.15 var(--cond);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.edizione h2 a{text-decoration:none;color:var(--red)}
+.edizione h2 a:hover{text-decoration:underline}
+time{font:400 23px/1.3 var(--serif);color:var(--grey)}
+article{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 40px;padding:28px 0 30px;border-top:1px solid var(--line)}
+article:first-of-type{border-top:0}
+.dove{font:400 17px/1.45 var(--cond);margin:0}
+.dove b{display:block;font-weight:600;font-size:20px;text-transform:uppercase}
+.bandiera{display:block;font:34px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin-bottom:4px}
+h3{font:500 clamp(25px,2.5vw,32px)/1.16 var(--serif);margin:0;text-wrap:balance}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.fonte{font-style:italic;color:var(--grey);margin:.4em 0 .7em}
+.fonte span{font-style:normal}
+.testo{margin:0;max-width:64ch}
+.coda{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:8px;font:400 17px/44px var(--cond)}
+.coda a{color:#075b80;text-underline-offset:4px}
+.coda a.tema{text-decoration:none}.coda a.tema:hover{text-decoration:underline}
+.vuoto{padding:48px 0;font-size:22px}
+footer{background:var(--navy);color:#fff;margin-top:56px;padding:36px 0}
+footer p{margin:0 0 4px}footer .piccolo{font:400 16px/1.6 var(--cond);color:#d3dbe6;margin-top:14px}
+@media(max-width:720px){
+ header{background-image:linear-gradient(rgba(3,11,24,.38),rgba(3,11,24,.62) 55%),url(dy-sfondo.webp)}
+ header .in{grid-template-columns:minmax(0,1fr);gap:20px}
+ header img{width:min(62vw,250px);order:-1}
+ fieldset{display:block}legend{float:none;line-height:32px}
+ .scelte{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*clamp(16px,4vw,40px));padding:4px 16px 8px 4px;margin-left:-4px}
+ article{grid-template-columns:minmax(0,1fr);gap:10px}
+ .dove{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.dove b{font-size:18px}.bandiera{grid-row:span 2;margin:0}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Dy | Dystopian Labour Bulletin</h1><p class="sotto">Bollettino sul Lavoro Distopico</p>
+  <p class="cosa">Notizie dal mondo su Intelligenza Artificiale, Lavoro e Diritti.</p></div>
+  <img src="dy-logo.webp" width="640" height="640" alt="Logo tondo di Dy: la y è una chiave inglese">
+</div></header>
+<section class="filtri" id="ricerca" aria-label="Ricerca nell'archivio"><div class="in">
+  <fieldset><legend>Nazione</legend><div class="scelte" id="nazioni"></div></fieldset>
+  <fieldset><legend>Tema</legend><div class="scelte" id="temi"></div></fieldset>
+  <div class="esito"><p id="conto" role="status">Carico le notizie…</p><button id="azzera" type="button" hidden>Mostra tutte</button></div>
+</div></section>
+<main class="in" id="elenco"></main>
+<footer><div class="in"><p>Martin E. Iglesias, <a href="/">MisterEdizioni</a></p><p>Testi preparati con il supporto dell'IA, fonti verificate.</p>
+<p class="piccolo">Questa pagina non usa cookie né strumenti di tracciamento.</p></div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// "Primo impiego" -> #PrimoImpiego, "Hi-tech" -> #HiTech
+const hashtag = t => '#' + t.split(/[\s-]+/).map(p => p[0].toUpperCase() + p.slice(1)).join('');
+const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const dataLunga = d => new Date(d + 'T12:00').toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const conta = n => n === 1 ? '1 notizia' : `${n} notizie`;
+let archivio = [], nazioni = [], temi = [];
+let scelta = {nazione: null, tema: null, numero: null};
+
+const passa = (e, n, s) => (s.numero === null || e.numero === s.numero)
+  && (!s.nazione || n.nazione === s.nazione) && (!s.tema || n.temi.includes(s.tema));
+const quante = s => archivio.reduce((t, e) => t + e.notizie.filter(n => passa(e, n, s)).length, 0);
+
+// Indirizzi: #spagna, #sindacato, #spagna-sindacato, #n-0
+const indirizzo = s => s.numero !== null ? `#n-${s.numero}` : '#' + [s.nazione, s.tema].filter(Boolean).map(slug).join('-');
+function leggiIndirizzo() {
+  const s = {nazione: null, tema: null, numero: null};
+  const h = location.hash.slice(1).toLowerCase(), m = h.match(/^n-(\d+)$/);
+  if (m && archivio.some(e => e.numero === +m[1])) s.numero = +m[1];
+  else for (const p of h.split('-')) {
+    s.nazione ??= nazioni.find(x => slug(x) === p) ?? null;
+    s.tema ??= temi.find(x => slug(x) === p) ?? null;
+  }
+  return s;
+}
+function vai(s) {
+  scelta = s;
+  history.replaceState(null, '', indirizzo(s) === '#' ? location.pathname + location.search : indirizzo(s));
+  disegna();
+}
+function bottoni(dove, tipo, voci, nome) {
+  $(dove).innerHTML = voci.map((v, i) => {
+    const attiva = scelta[tipo] === v, n = quante({...scelta, [tipo]: v});
+    return `<button type="button" data-tipo="${tipo}" data-i="${i}" aria-pressed="${attiva}"${n || attiva ? '' : ' aria-disabled="true"'}>${esc(nome(v))}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+// Autore o testata in corsivo, data finale in tondo
+const fonte = f => esc(f).replace(/\d{1,2} \p{L}+ \d{4}$/u, '<span>$&</span>');
+const scheda = n => `<article>
+  <p class="dove"><span class="bandiera" aria-hidden="true">${esc(n.bandiera)}</span><b>${esc(n.nazione)}</b><span>${esc(n.temi.join(', '))}</span></p>
+  <div><h3 lang="${esc(n.lingua)}"><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titolo)}</a></h3>
+  <p class="fonte">${fonte(n.fonte)}</p><p class="testo">${esc(n.testo)}</p>
+  <div class="coda"><a href="${esc(n.link)}" target="_blank" rel="noopener">Leggi la fonte</a>${n.temi.map(t => `<a class="tema" href="#${slug(t)}">${esc(hashtag(t))}</a>`).join('')}</div></div>
+</article>`;
+function disegna() {
+  bottoni('nazioni', 'nazione', nazioni, v => v);
+  bottoni('temi', 'tema', temi, hashtag);
+  const n = quante(scelta), filtri = [scelta.numero !== null && `numero ${scelta.numero}`, scelta.nazione, scelta.tema && hashtag(scelta.tema)].filter(Boolean);
+  $('conto').textContent = filtri.length ? `${conta(n)}: ${filtri.join(' + ')}` : `${conta(n)} in ${archivio.length === 1 ? '1 edizione' : archivio.length + ' edizioni'}`;
+  $('azzera').hidden = !filtri.length;
+  $('elenco').innerHTML = archivio.map(e => {
+    const v = e.notizie.filter(x => passa(e, x, scelta));
+    return v.length ? `<section class="edizione"><h2><a href="#n-${e.numero}">n. ${e.numero}</a><time datetime="${esc(e.data)}">${esc(dataLunga(e.data))}</time></h2>${v.map(scheda).join('')}</section>` : '';
+  }).join('') || '<p class="vuoto">Nessuna notizia unisce questi due filtri. Togline uno, oppure mostra tutte le notizie.</p>';
+}
+$('ricerca').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.id === 'azzera') return vai({nazione: null, tema: null, numero: null});
+  if (b.getAttribute('aria-disabled')) return;
+  const tipo = b.dataset.tipo, v = (tipo === 'nazione' ? nazioni : temi)[b.dataset.i], riga = b.parentElement, x = riga.scrollLeft;
+  vai({...scelta, [tipo]: scelta[tipo] === v ? null : v, numero: null});
+  riga.scrollLeft = x;
+  riga.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll: true});
+});
+addEventListener('hashchange', () => { scelta = leggiIndirizzo(); disegna(); $('ricerca').scrollIntoView(); });
+fetch('archivio.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(dati => {
+  archivio = dati.sort((a, b) => b.numero - a.numero);
+  const tutte = archivio.flatMap(e => e.notizie), ordina = v => [...new Set(v)].sort((a, b) => a.localeCompare(b, 'it'));
+  nazioni = ordina(tutte.map(n => n.nazione));
+  temi = ordina(tutte.flatMap(n => n.temi));
+  scelta = leggiIndirizzo();
+  disegna();
+}).catch(() => { $('conto').textContent = 'Non riesco a caricare le notizie. Ricarica la pagina.'; });
+}
+</script>
+</body>
+</html>
