@@ -273,6 +273,8 @@ $('modulo').addEventListener('submit', ev => {
 addEventListener('hashchange', () => { scelta = leggiIndirizzo(); disegna(); $('ricerca').scrollIntoView(); });
 fetch('archivio.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(dati => {
   archivio = dati.sort((a, b) => b.numero - a.numero);
+  // In ogni numero le notizie piu' recenti stanno in alto; a pari data vale l'ordine dell'archivio
+  for (const e of archivio) e.notizie.sort((a, b) => (b.giorno || '').localeCompare(a.giorno || ''));
   const tutte = archivio.flatMap(e => e.notizie), ordina = v => [...new Set(v)].sort((a, b) => a.localeCompare(b, 'it'));
   nazioni = ordina(tutte.map(n => n.nazione));
   temi = ordina(tutte.flatMap(n => n.temi));
